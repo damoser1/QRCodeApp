@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             xmlns:viewmodels="clr-namespace:QRCodeApp.Core.ViewModels;assembly=QRCodeApp.Core"
+             xmlns:barcode="clr-namespace:Syncfusion.Maui.Barcode;assembly=Syncfusion.Maui.Barcode"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="viewmodels:MainViewModel"
+             
+             x:Class="QRCode.Gui.MainPage">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+            <toolkit:IsStringNullOrEmptyConverter x:Key="IsStringNullOrEmptyConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <HorizontalStackLayout>
+        <Grid Margin="10" RowSpacing="7" RowDefinitions="Auto, Auto, Auto, Auto, *">
+            <Grid ColumnSpacing="7" ColumnDefinitions="*,*">
+                <!-- row 1, col 0 -->
+                <StackLayout Grid.Row="0" Grid.Column="0">
+                    <Label Text="Geben Sie ihren Vornamen ein" Grid.Column="0"/>
+                    <Entry Text="{Binding Firstname}" Placeholder="Vorname hier eingeben" Grid.Row="0" Grid.Column="1"/>
+                </StackLayout>
+                <!-- row 1, col 1 -->
+                <StackLayout Grid.Row="0" Grid.Column="1">
+                    <Label Text="Geben Sie ihren Nachnamen ein" Grid.Column="0"/>
+                    <Entry Text="{Binding Surname}" Placeholder="Nachname hier eingeben" Grid.Column="1"/>
+                </StackLayout>
+            </Grid>
+            <!-- row 2 -->
+            <StackLayout Grid.Row="1">
+                <Label Text="Geben Sie ihre Telefonnummer ein" Grid.Column="0"/>
+                <Entry Text="{Binding Tel}" Placeholder="Telefonnummer hier eingeben" Grid.Column="1"/>
+            </StackLayout>
+            <!-- row 3 -->
+            <StackLayout Grid.Row="2">
+                <Label Text="Geben Sie einen Url ein" Grid.Column="0"/>
+                <Entry Text="{Binding Url}" Placeholder="Url hier eingeben" Grid.Column="1"/>
+            </StackLayout>
+            
+            <!-- row 4 -->
+            <Button Grid.Row="3" Text="QR Code erstellen" Command="{Binding GenerateCommand}"/>
+
+            <!-- row 5 -->
+            <Border Grid.Row="4"
+                    BackgroundColor="LightGray"
+                    Stroke="Gray"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Padding="10">
+                <Grid>
+
+                    <!-- Echter QR-Code -->
+                    <barcode:SfBarcodeGenerator
+                        x:Name="Barcode"
+                        IsVisible="{Binding Code, Converter={StaticResource IsStringNotNullOrEmptyConverter}}"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        BackgroundColor="Transparent"
+                        HeightRequest="350"
+                        WidthRequest="350">
+                        <barcode:SfBarcodeGenerator.Symbology>
+                             <barcode:QRCode/>
+                        </barcode:SfBarcodeGenerator.Symbology>
+                    </barcode:SfBarcodeGenerator>
+
+                    <!-- Platzhalterbild solange kein Code vorhanden -->
+                    <Image
+                        IsVisible="{Binding Code, Converter={StaticResource IsStringNullOrEmptyConverter}}"
+                        Source="qr.png"
+                        Aspect="AspectFit"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                         HeightRequest="350"
+                        WidthRequest="350"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </HorizontalStackLayout>
+    
+ 
+
+</ContentPage>
